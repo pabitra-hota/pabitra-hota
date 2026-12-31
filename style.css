@@ -47,16 +47,15 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 56px; }
 .line { display: flex; height: 19.6px; white-space: pre; }
 .line[data-k="head"] { margin-bottom: 11px; }
 .no { width: 26px; color: #5d78a8; }
-.src { clip-path: inset(0 -9px 0 0); animation: type calc(var(--n) * 11ms) calc(.2s + var(--i) * .42s) steps(var(--n)) backwards; }
-@keyframes type { from { clip-path: inset(0 100% 0 0); } }
-.words h1 { margin: 202px 0 0; font-size: 23px; line-height: 26px; font-weight: 400; }
-.name { position: absolute; left: 656px; top: 459px; width: 0; height: 0; }
-.tray { position: absolute; transform-style: preserve-3d; }
-.cut { position: absolute; top: -114px; height: 228px; overflow: visible; }
-.hot { fill: #7fc0ff; fill-opacity: .5; stroke: #cfe6ff; stroke-width: 2.4; opacity: 0; }
-.cut[data-layer="0"] .hot { fill: #e6f2ff; fill-opacity: .9; }
-.cut.lit .hot { animation: flash 1.1s calc(var(--i) * .08s); }
-@keyframes flash { 12% { opacity: 1; } 40% { opacity: .8; } }
+.mix > span { position: relative; -webkit-text-fill-color: transparent; }
+.mix > span::after { content: attr(data-mix); position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentcolor; }
+.words h1 { margin: 168px 0 0; font-size: 23px; line-height: 26px; font-weight: 400; }
+.name { position: absolute; left: 462px; top: 391.4px; width: 410px; height: 104px; overflow: visible; }
+.name use, .name .mix .solid { opacity: 0; }
+.name .mix use { opacity: 1; }
+.letter > g { transform-box: fill-box; transform-origin: center; }
+.defs { position: absolute; width: 0; height: 0; }
+.drop > g { transform: translate(var(--x), var(--y)) rotate(var(--r)); transition: transform .62s cubic-bezier(.55, 0, .9, .55) var(--t); }
 .marks i { position: absolute; left: 484px; width: 392px; height: 19.6px; background: #1b49d1; opacity: 0; transition: opacity .25s; }
 .marks .show { opacity: .62; }
 .log { position: absolute; left: 462px; top: 42px; margin: 0; font: 15px/21px Term, monospace; color: #9dbdf0; }
@@ -80,16 +79,15 @@ a:focus-visible { outline: 2px solid #5aa9ff; outline-offset: 4px; }
 }
 @media (max-width: 700px) {
   main { padding: 0 0 40px; }
-  .top { aspect-ratio: 440 / 1172; min-width: 0; max-width: none; }
-  .pic { width: 440px; height: 1172px; }
+  .top { aspect-ratio: 440 / 1150; min-width: 0; max-width: none; }
+  .pic { width: 440px; height: 1150px; }
   .words, .log { left: 22px; top: 608px; }
-  .words h1 { margin-top: 214px; }
-  .name { left: 216px; top: 1031px; }
+  .name { left: 22px; top: 957.4px; }
   .marks i { left: 44px; }
   .wires { display: none; }
   .how, h2, .links { margin-left: 16px; margin-right: 16px; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .src, .lit .glow, .lit .hot { animation: none; }
+  .lit .glow { animation: none; }
 }
