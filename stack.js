@@ -8,10 +8,11 @@
   const name = part('name');
   const bits = [];
   const bit = (zone, parts, more) => bits.push({ zone, parts, size: parts.reduce((sum, { text }) => sum + text.length, 0), start: Infinity, open: true, ...more });
-  part('code').querySelectorAll('.line, h1').forEach((line) => {
-    const parts = [...line.querySelectorAll('.no, .src > span, h1 > span')].map((node) => ({ node, text: node.textContent }));
-    bit('code', parts, { rate: line.tagName === 'H1' ? 45 : 22, line: line.dataset.line, box: line });
+  part('code').querySelectorAll('.line [data-mix]').forEach((node) => {
+    if (node.textContent.length < 3) return;
+    bit('code', [{ node, text: node.textContent }], { rate: 60, line: node.closest('.line').dataset.line, box: node });
   });
+  part('code').querySelectorAll('h1').forEach((box) => bit('full', [{ node: box.firstElementChild, text: box.textContent }], { rate: 45, box }));
   [...name.children].forEach((node) => bit('name', [{ node, text: '#' }], { rate: 1, box: node, slim: node.classList.contains('slim') }));
   const marks = Object.fromEntries([...pic.querySelectorAll('[data-mark]')].map((mark) => [mark.dataset.mark, mark]));
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,34 +59,38 @@
     if (!item.open || dead || still || (item.zone === 'code' && performance.now() < typed)) return;
     play(item, 160 + delay);
   };
+  const few = (count, line) => {
+    const words = of('code').filter((item) => item.open && (!line || item.line === line));
+    for (let i = 0; i < count && words.length; i++) again(words.splice(Math.floor(Math.random() * words.length), 1)[0], 220 + i * 180);
+  };
   const sweep = () => {
     swept = performance.now();
-    of('code').forEach((item, i) => again(item, i * 110));
     of('name').forEach((item, i) => again(item, 350 + i * 140));
+    of('full').forEach((item) => again(item, 900));
   };
   const intro = () => {
     clearTimeout(first);
     bits.forEach((item) => {
       item.open = true;
       item.box.classList.remove('mix');
-      const text = item.box.querySelector('.src');
-      if (!text) return;
-      text.style.animation = 'none';
-      void text.offsetWidth;
-      text.style.animation = '';
     });
-    of('code').filter((item) => !item.line && item.size === 19).forEach((item) => play(item, 2300));
+    pic.querySelectorAll('.src').forEach((line) => {
+      line.style.animation = 'none';
+      void line.offsetWidth;
+      line.style.animation = '';
+    });
+    of('full').forEach((item) => play(item, 2300));
     of('name').forEach((item, i) => play(item, 1500 + i * 170));
     typed = performance.now() + 6300;
-    first = setTimeout(() => { if (!inside) sweep(); }, 6700);
+    first = setTimeout(() => { if (!inside) few(3); }, 6500);
     swept = performance.now();
   };
   const idle = () => {
-    if (!inside && !busy && !dead) {
-      if (performance.now() - swept > 7500) sweep();
-      else for (let i = 0; i < 2; i++) again(any(bits), Math.random() * 400);
+    if (!inside && !dead) {
+      few(3);
+      if (!busy && performance.now() - swept > 7500) sweep();
     }
-    setTimeout(idle, 700 + Math.random() * 900);
+    setTimeout(idle, 1300 + Math.random() * 700);
   };
   const height = (k) => (2 - k) * GAP * view.open + lift[k] * 46;
   const place = (x, y, z) => {
@@ -175,7 +180,7 @@
     plates[k].classList.add('on', 'lit');
   };
 
-  const run = (line) => of('code').forEach((item) => { if (item.line === String(line)) again(item, 0); });
+  const run = (line) => { if (!inside) few(1, String(line)); };
 
   const ask = async () => {
     if (busy || dead) return;
