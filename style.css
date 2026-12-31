@@ -47,8 +47,10 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 56px; }
 .line { display: flex; height: 19.6px; white-space: pre; }
 .line[data-k="head"] { margin-bottom: 11px; }
 .no { width: 26px; color: #5d78a8; }
-.mix > span { position: relative; -webkit-text-fill-color: transparent; }
-.mix > span::after { content: attr(data-mix); position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentcolor; }
+.src { clip-path: inset(0 -9px 0 0); animation: type calc(var(--n) * 11ms) calc(.2s + var(--i) * .42s) steps(var(--n)) backwards; }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } }
+.mix [data-mix] { position: relative; -webkit-text-fill-color: transparent; }
+.mix [data-mix]::after { content: attr(data-mix); position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentcolor; }
 .words h1 { margin: 168px 0 0; font-size: 23px; line-height: 26px; font-weight: 400; }
 .name { position: absolute; left: 462px; top: 391.4px; width: 410px; height: 104px; overflow: visible; }
 .name use, .name .mix .solid { opacity: 0; }
@@ -89,5 +91,5 @@ a:focus-visible { outline: 2px solid #5aa9ff; outline-offset: 4px; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lit .glow { animation: none; }
+  .src, .lit .glow { animation: none; }
 }

@@ -8,11 +8,8 @@
   const name = part('name');
   const bits = [];
   const bit = (zone, parts, more) => bits.push({ zone, parts, size: parts.reduce((sum, { text }) => sum + text.length, 0), start: Infinity, open: true, ...more });
-  plates.forEach((plate, k) => plate.querySelectorAll('[data-mix]').forEach((node) => {
-    bit(k, [{ node, text: node.textContent }], { rate: 42, late: +node.dataset.late || 0, foot: 'foot' in node.dataset });
-  }));
   part('code').querySelectorAll('.line, h1').forEach((line) => {
-    const parts = [...line.children].map((node) => ({ node, text: node.textContent }));
+    const parts = [...line.querySelectorAll('.no, .src > span, h1 > span')].map((node) => ({ node, text: node.textContent }));
     bit('code', parts, { rate: line.tagName === 'H1' ? 45 : 22, line: line.dataset.line, box: line });
   });
   [...name.children].forEach((node) => bit('name', [{ node, text: '#' }], { rate: 1, box: node, slim: node.classList.contains('slim') }));
@@ -25,7 +22,7 @@
   const view = { tilt: 0, turn: 0, size: 1.29, open: 0 };
   const want = { tilt: 0, turn: 0, size: 1.29, open: 0 };
   const lift = plates.map(() => 0), drop = plates.map(() => null);
-  let inside = false, swept = 0, turned = 0;
+  let inside = false, swept = 0, turned = 0, typed = Infinity, first = 0;
   let over = -1, active = -1, busy = false, dead = false, touched = false, clicks = [], heat = 0, start = null, quit = null;
 
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -45,10 +42,9 @@
     let at = 0;
     item.parts.forEach(({ node, text }) => {
       const mixed = [...text].map((ch) => (at++ < done || ch === ' ' ? ch : any(signs))).join('');
-      if (item.box) node.dataset.mix = mixed;
-      else node.textContent = mixed;
+      node.dataset.mix = mixed;
     });
-    if (item.box) item.box.classList.toggle('mix', !item.open);
+    item.box.classList.toggle('mix', !item.open);
   };
   const play = (item, delay) => {
     item.start = performance.now() + delay;
@@ -58,24 +54,36 @@
     item.start = Infinity;
     item.open = false;
   };
-  const again = (item, delay) => { if (item.open && !dead && !still) play(item, 160 + delay); };
-  const intro = () => {
-    bits.forEach(hold);
-    of('code').forEach((item, i) => play(item, 250 + i * 270));
-    of(0).forEach((item) => { if (!item.late) play(item, 350 + Math.random() * 450); });
-    of('name').forEach((item, i) => play(item, 1100 + i * 170));
-    swept = performance.now();
+  const again = (item, delay) => {
+    if (!item.open || dead || still || (item.zone === 'code' && performance.now() < typed)) return;
+    play(item, 160 + delay);
   };
   const sweep = () => {
     swept = performance.now();
     of('code').forEach((item, i) => again(item, i * 110));
     of('name').forEach((item, i) => again(item, 350 + i * 140));
-    plates.forEach((_, k) => of(k).forEach((item) => again(item, k * 220 + Math.random() * 350)));
+  };
+  const intro = () => {
+    clearTimeout(first);
+    bits.forEach((item) => {
+      item.open = true;
+      item.box.classList.remove('mix');
+      const text = item.box.querySelector('.src');
+      if (!text) return;
+      text.style.animation = 'none';
+      void text.offsetWidth;
+      text.style.animation = '';
+    });
+    of('code').filter((item) => !item.line && item.size === 19).forEach((item) => play(item, 2300));
+    of('name').forEach((item, i) => play(item, 1500 + i * 170));
+    typed = performance.now() + 6300;
+    first = setTimeout(() => { if (!inside) sweep(); }, 6700);
+    swept = performance.now();
   };
   const idle = () => {
     if (!inside && !busy && !dead) {
       if (performance.now() - swept > 7500) sweep();
-      else for (let i = 0; i < 4; i++) again(any(bits), Math.random() * 400);
+      else for (let i = 0; i < 2; i++) again(any(bits), Math.random() * 400);
     }
     setTimeout(idle, 700 + Math.random() * 900);
   };
@@ -147,9 +155,10 @@
   const slide = async (from, to, ms, act) => {
     const begin = performance.now();
     for (;;) {
+      if (dead) return;
       const t = Math.min(1, (performance.now() - begin) / ms);
       act(from() + (to() - from()) * t * t * (3 - 2 * t));
-      if (t === 1 || dead) return;
+      if (t === 1) return;
       await new Promise(requestAnimationFrame);
     }
   };
@@ -164,11 +173,6 @@
     plates[k].classList.remove('lit');
     void plates[k].getBoundingClientRect();
     plates[k].classList.add('on', 'lit');
-    of(k).forEach((item) => {
-      if (item.late) play(item, item.late * 1000 + 200);
-      else if (item.start === Infinity) play(item, 80 + Math.random() * 450);
-      else again(item, Math.random() * 160);
-    });
   };
 
   const run = (line) => of('code').forEach((item) => { if (item.line === String(line)) again(item, 0); });
@@ -182,7 +186,6 @@
     plates[0].classList.remove('push');
     if (want.open < 1) {
       Object.assign(want, { tilt: 60, turn: 45, size: 1.115, open: 1 });
-      bits.forEach((item) => { if (item.foot && item.start === Infinity) play(item, 550 + item.zone * 160); });
       await wait(1150);
     }
     path.down = { z: height(0) };
@@ -274,9 +277,7 @@
       want.tilt = 60 - (y - 0.5) * (narrow.matches ? 12 : 22);
     }
     const plate = e.pointerType === 'touch' ? null : e.target.closest('.plate');
-    const was = over;
     over = plate && view.open > 0.9 ? +plate.dataset.layer : -1;
-    if (over >= 0 && over !== was) of(over).forEach((item) => again(item, Math.random() * 150));
     if (e.pointerType !== 'touch') inside = true;
     const letter = e.target.closest('.letter');
     of('name').forEach((item) => {
