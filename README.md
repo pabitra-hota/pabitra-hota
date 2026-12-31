@@ -1,13 +1,13 @@
 <p align="center">
   <a href="https://pabitra-hota.github.io/pabitra-hota/"><picture>
     <source media="(max-width: 600px)" srcset="assets/opened-mobile.svg">
-    <img src="assets/opened.svg" alt="A website opens into five layers: UI, React, API, Data and Model. One click travels down through all of them and comes back as a forecast, while the matching line of Java lights up" width="100%">
+    <img src="assets/opened.svg" alt="A website called Project opens into five layers: UI, React, API, Data and Model. One click travels down through all of them and comes back with the 18 tools I use. The name PABITRA opens into the same five layers" width="100%">
   </picture></a>
 </p>
 
-One click, followed through a whole web app. The numbers are real: my SaansPlan model said 388 for Delhi on 19 January 2026, and the day ended at 410.
+One click, followed through a whole web app. It picks up the tools I use in each layer and brings all 18 back to the page.
 
-[Open the full version](https://pabitra-hota.github.io/pabitra-hota/) to turn the layers with your mouse, or crash them with four fast clicks.
+[Open the full version](https://pabitra-hota.github.io/pabitra-hota/) to turn the layers with your mouse, open my name letter by letter, or crash it all with four fast clicks.
 
 ## About me
 
