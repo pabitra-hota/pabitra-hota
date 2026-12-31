@@ -33,8 +33,8 @@ public class Board {
     Path out = Files.createDirectories(Path.of(args[1]));
     Files.writeString(out.resolve("board.svg"), board.calendar(880, 53));
     Files.writeString(out.resolve("board-mobile.svg"), board.calendar(440, 26));
-    Files.writeString(out.resolve("numbers.svg"), board.numbers(880, 262, 470));
-    Files.writeString(out.resolve("numbers-mobile.svg"), board.numbers(440, 480, 22));
+    Files.writeString(out.resolve("numbers.svg"), board.numbers(880, 222, 470));
+    Files.writeString(out.resolve("numbers-mobile.svg"), board.numbers(440, 400, 22));
   }
 
   String calendar(int width, int weeks) throws IOException {
@@ -92,17 +92,15 @@ public class Board {
   }
 
   String numbers(int width, int height, int right) throws IOException {
-    int active = 0, longest = 0, streak = 0;
+    int longest = 0, streak = 0;
     Day best = days.get(0);
     for (Day day : days) {
-      active += day.count() > 0 ? 1 : 0;
       streak = day.count() > 0 ? streak + 1 : 0;
       longest = Math.max(longest, streak);
       if (day.count() > best.count()) best = day;
     }
-    int now = days.get(days.size() - 1).count() > 0 || days.size() < 2 ? streak : before();
     String when = best.date().getDayOfMonth() + " " + best.date().getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
-    String[][] rows = {{"Contributions", "" + total}, {"Active days", "" + active}, {"Longest streak", days(longest)}, {"Streak now", days(now)}, {"Busiest day", best.count() + " on " + when}, {"Public projects", "" + repos}};
+    String[][] rows = {{"Contributions", "" + total}, {"Busiest day", best.count() + " on " + when}, {"Longest streak", days(longest)}, {"Public projects", "" + repos}};
     StringBuilder body = new StringBuilder(text(22, 34, 21, "#eef5ff", "Last 12 months"));
     double edge = width > 440 ? 400 : width - 22;
     for (int i = 0; i < rows.length; i++) {
@@ -112,10 +110,10 @@ public class Board {
           .append("<path d=\"M%.0f %.0fH%.0f\" stroke=\"#22355f\" stroke-dasharray=\"1 6\"/>".formatted(from, y - 4, to))
           .append(text(edge - rows[i][1].length() * 17 * TERM, y, 17, "#eef5ff", rows[i][1]));
     }
-    double top = width > 440 ? 0 : 238;
+    double top = width > 440 ? 0 : 178;
     body.append(text(right, top + 34, 21, "#eef5ff", "Code in my projects"));
     double all = code.values().stream().mapToLong(Long::longValue).sum();
-    List<Map.Entry<String, Long>> list = code.entrySet().stream().filter(e -> e.getValue() >= all / 200).sorted((a, b) -> Long.compare(b.getValue(), a.getValue())).limit(6).toList();
+    List<Map.Entry<String, Long>> list = code.entrySet().stream().filter(e -> e.getValue() >= all / 200).sorted((a, b) -> Long.compare(b.getValue(), a.getValue())).limit(5).toList();
     double most = list.isEmpty() ? 1 : list.get(0).getValue();
     double bar = right + 11 * 17 * TERM + 12, room = width - 22 - bar - 58;
     String bits = bits("Pabitra Ranjan Hota ");
@@ -129,13 +127,7 @@ public class Board {
         body.append("<tspan class=\"bit\" style=\"animation-delay:%.2fs\">%c</tspan>".formatted(0.3 + i * 0.12 + k * 0.025, run.charAt(k)));
       body.append("</text>").append(text(bar + n * 8.4 + 10, y, 16, "#eef5ff", Math.round(share) + "%"));
     }
-    return page(width, height, "GitHub numbers: " + total + " contributions, " + active + " active days, longest streak " + days(longest), ".bit{animation:bit .01s backwards}@keyframes bit{from{fill-opacity:0}}", body.toString());
-  }
-
-  int before() {
-    int run = 0;
-    for (int i = days.size() - 2; i >= 0 && days.get(i).count() > 0; i--) run++;
-    return run;
+    return page(width, height, "GitHub numbers: " + total + " contributions, longest streak " + days(longest), ".bit{animation:bit .01s backwards}@keyframes bit{from{fill-opacity:0}}", body.toString());
   }
 
   static String days(int n) {
