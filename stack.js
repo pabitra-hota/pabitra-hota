@@ -5,6 +5,8 @@
   const plates = [...scene.querySelectorAll('.plate')];
   const [down, up, spark] = ['.down', '.up', '.spark'].map((name) => scene.querySelector(name));
   const wires = [...part('wires').children];
+  const tray = part('tray');
+  const cuts = [...tray.children].map((node) => ({ node, layer: +node.dataset.layer, letter: +node.dataset.letter, fall: null }));
   const marks = Object.fromEntries([...pic.querySelectorAll('[data-mark]')].map((mark) => [mark.dataset.mark, mark]));
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = window.matchMedia('(max-width: 700px)');
@@ -14,6 +16,9 @@
   const view = { tilt: 0, turn: 0, size: 1.29, open: 0 };
   const want = { tilt: 0, turn: 0, size: 1.29, open: 0 };
   const lift = plates.map(() => 0), drop = plates.map(() => null);
+  const word = Array.from({ length: 7 }, () => ({ open: 0, from: 0 }));
+  const near = Array(7).fill(0);
+  let inside = false, opened = Infinity;
   let over = -1, active = -1, busy = false, dead = false, touched = false, clicks = [], heat = 0, start = null, quit = null;
 
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -31,6 +36,13 @@
       const z = fall ? fall.z : height(k);
       plate.style.transform = `translateZ(${z}px)${fall ? ` rotateZ(${fall.spin}deg)` : ''} scale(.5)`;
       plate.style.visibility = k && view.open < 0.004 ? 'hidden' : '';
+    });
+    tray.style.transform = `scale(.93) rotateX(${view.tilt}deg) rotateZ(${9 * view.open + (view.turn - 45 * view.open) * 0.4}deg)`;
+    cuts.forEach(({ node, layer, letter, fall }) => {
+      const gap = word[letter].open;
+      const z = fall ? fall.z : (2 - layer) * 24.7 * gap + near[letter] * 16;
+      node.style.transform = `translate3d(${fall ? fall.side : 0}px, 0, ${z}px)${fall ? ` rotateZ(${fall.spin}deg)` : ''} scale(.5)`;
+      node.style.visibility = layer && gap < 0.004 && !fall ? 'hidden' : '';
     });
     const open = view.open > 0.9 && !dead;
     LINE.forEach((line, k) => {
@@ -64,6 +76,20 @@
     heat = Math.max(0, heat - dt * 0.22);
     Object.keys(view).forEach((name) => { view[name] += (want[name] - view[name]) * ease; });
     plates.forEach((_, k) => { lift[k] += ((over === k && active < 0 && view.open > 0.9 ? 1 : 0) - lift[k]) * (1 - Math.exp(-dt * 9)); });
+    word.forEach((letter, i) => {
+      const go = want.open && now > opened + i * 75;
+      const wave = inside || busy ? 0 : 0.13 * (1 + Math.sin(now / 620 - i * 0.75));
+      letter.open += ((go ? 1 + near[i] * 0.75 + wave : 0) - letter.open) * ease;
+      near[i] += ((dead ? 0 : letter.from) - near[i]) * (1 - Math.exp(-dt * 10));
+    });
+    cuts.forEach(({ fall }) => {
+      if (!fall || now < fall.at) return;
+      fall.speed += dt * 1500;
+      fall.z = Math.max(fall.floor, fall.z - fall.speed * dt);
+      if (fall.z === fall.floor && fall.speed > 200) { fall.speed *= -0.28; fall.z += 1; }
+      fall.spin += (fall.aim - fall.spin) * ease;
+      fall.side += (fall.to - fall.side) * ease;
+    });
     drop.forEach((fall, k) => {
       if (!fall || now < fall.at) return;
       fall.speed += dt * 1900;
@@ -89,6 +115,7 @@
   };
   const clear = () => {
     plates.forEach((plate) => plate.classList.remove('on', 'lit'));
+    cuts.forEach(({ node }) => node.classList.remove('lit'));
     path.down = path.up = path.spot = null;
     [down, up].forEach((node) => { node.style.height = 0; });
     spark.style.opacity = 0;
@@ -98,6 +125,11 @@
     plates[k].classList.remove('lit');
     void plates[k].getBoundingClientRect();
     plates[k].classList.add('on', 'lit');
+    cuts.filter((cut) => cut.layer === k).forEach(({ node }) => {
+      node.classList.remove('lit');
+      void node.getBoundingClientRect();
+      node.classList.add('lit');
+    });
   };
 
   const ask = async () => {
@@ -109,6 +141,7 @@
     plates[0].classList.remove('push');
     if (want.open < 1) {
       Object.assign(want, { tilt: 60, turn: 45, size: 1.115, open: 1 });
+      opened = performance.now();
       await wait(1150);
     }
     path.down = { z: height(0) };
@@ -153,8 +186,12 @@
     Object.assign(want, { tilt: 62, turn: 45, size: 1.115, open: 1 });
     const now = performance.now();
     [4, 3, 2, 1, 0].forEach((k, i) => { drop[k] = { z: height(k), floor: -215 + i * 9, speed: 0, spin: 0, aim: (Math.random() - 0.5) * 46, at: now + i * 90 }; });
+    if (opened > now) opened = now;
+    cuts.forEach((cut) => {
+      cut.fall = { z: (2 - cut.layer) * 24.7 * word[cut.letter].open, floor: -74 + (4 - cut.layer) * 5, speed: 0, spin: 0, side: 0, aim: (Math.random() - 0.5) * 90, to: (Math.random() - 0.5) * 44, at: now + 120 + cut.letter * 70 + (4 - cut.layer) * 45 };
+    });
     await wait(900);
-    const lines = ['#', '# A fatal error has been detected', '# by the Java Runtime Environment:', '#', '#  SIGSEGV (0xb) at pc=0x00007f3a', '#', '# Problematic frame:', '# j  Pabitra.click(LButton;)I', '#', `# Cause: ${cause}`, '#', ''];
+    const lines = ['#', '# A fatal error has been detected', '# by the Java Runtime Environment:', '#', '#  SIGSEGV (0xb) at pc=0x00007f3a', '#', '# Problematic frame:', '# j  Pabitra.click(LButton;)LPage;', '#', `# Cause: ${cause}`, '#', ''];
     for (const line of lines) {
       log.textContent += line + '\n';
       await wait(45);
@@ -166,6 +203,9 @@
     await wait(500);
     log.textContent = '';
     drop.fill(null);
+    cuts.forEach((cut) => { cut.fall = null; });
+    word.forEach((letter) => { letter.open = 0; });
+    opened = Infinity;
     Object.assign(view, { tilt: 0, turn: 0, size: 1.29, open: 0 });
     Object.assign(want, view);
     pic.classList.remove('dead');
@@ -188,6 +228,14 @@
     }
     const plate = e.pointerType === 'touch' ? null : e.target.closest('.plate');
     over = plate && view.open > 0.9 ? +plate.dataset.layer : -1;
+    inside = e.pointerType !== 'touch';
+    const [left, top] = narrow.matches ? [216, 1031] : [656, 459];
+    const dx = x * pic.offsetWidth - left, dy = y * pic.offsetHeight - top;
+    cuts.forEach(({ node, layer, letter }) => {
+      if (layer) return;
+      const at = (parseFloat(node.style.left) + node.width.baseVal.value / 2) * 0.93;
+      word[letter].from = Math.abs(dy) < 92 && view.open > 0.9 ? Math.exp(-(((dx - at) / 44) ** 2)) : 0;
+    });
   };
   const press = (e) => {
     move(e);
@@ -203,6 +251,8 @@
   };
   const leave = () => {
     over = -1;
+    inside = false;
+    word.forEach((letter) => { letter.from = 0; });
     if (want.open && !dead) Object.assign(want, { tilt: 60, turn: 45 });
   };
   pic.addEventListener('pointermove', move);
@@ -228,6 +278,7 @@
     Object.assign(want, { tilt: 60, turn: 45, size: 1.115, open: 1 });
     Object.assign(view, want);
     plates.forEach((plate) => plate.classList.add('on'));
+    word.forEach((letter) => { letter.open = 1; });
     draw();
     return;
   }
