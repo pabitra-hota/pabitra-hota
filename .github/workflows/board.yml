@@ -1,0 +1,57 @@
+name: Draw the contribution board
+
+on:
+  schedule:
+    - cron: "37 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Board.java, "fonts/**", .github/workflows/board.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask GitHub for the numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f login="$LOGIN" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { date contributionCount contributionLevel } }
+                  }
+                }
+                repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
+                  nodes { name languages(first: 20) { edges { size node { name } } } }
+                }
+              }
+            }' --jq '
+            .data.user as $u
+            | {NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4} as $level
+            | [$u.repositories.nodes[] | select(.name != env.LOGIN)] as $repos
+            | ["total", $u.contributionsCollection.contributionCalendar.totalContributions],
+              ["repos", ($repos | length)],
+              ($u.contributionsCollection.contributionCalendar.weeks[].contributionDays[] | ["day", .date, .contributionCount, $level[.contributionLevel]]),
+              ($repos[].languages.edges[] | ["code", .node.name, .size])
+            | @tsv' > data.txt
+
+      - name: Draw
+        run: java Board.java data.txt out
+
+      - name: Save to the output branch
+        run: |
+          cd out
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Draw the board"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" output
