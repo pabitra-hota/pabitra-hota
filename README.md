@@ -1,11 +1,13 @@
 <p align="center">
   <a href="https://pabitra-hota.github.io/pabitra-hota/"><picture>
-    <source media="(max-width: 600px)" srcset="assets/header-mobile.svg">
-    <img src="assets/header.svg" alt="Portrait of Pabitra Ranjan Hota made of 0, 1 and code symbols, next to the Java code that prints it. The picture types itself, then code rains over it, then it crashes and starts again" width="100%">
+    <source media="(max-width: 600px)" srcset="assets/opened-mobile.svg">
+    <img src="assets/opened.svg" alt="A website opens into five layers: UI, React, API, Data and Model. One click travels down through all of them and comes back as a forecast, while the matching line of Java lights up" width="100%">
   </picture></a>
 </p>
 
-GitHub only lets this picture play by itself. [Open the full version](https://pabitra-hota.github.io/pabitra-hota/) and it reacts to your mouse: circuits follow the cursor, and four fast clicks crash it.
+One click, followed through a whole web app. The numbers are real: my SaansPlan model said 388 for Delhi on 19 January 2026, and the day ended at 410.
+
+[Open the full version](https://pabitra-hota.github.io/pabitra-hota/) to turn the layers with your mouse, or crash them with four fast clicks.
 
 ## About me
 
@@ -59,21 +61,6 @@ open to: freelance work
   <a href="https://pabitra-hota.github.io/Portfolio/"><picture><source media="(max-width: 600px)" srcset="assets/open-portfolio-mobile.svg"><img src="assets/open-portfolio.svg" alt="Portfolio, my first website. Open site" width="820" align="top"></picture></a>
   <a href="https://github.com/pabitra-hota?tab=repositories"><picture><source media="(max-width: 600px)" srcset="assets/open-all-mobile.svg"><img src="assets/open-all.svg" alt="All my repositories. Open list" width="820" align="top"></picture></a>
 </p>
-
-<details>
-<summary>Print my face in your terminal</summary>
-
-The code in the first picture is lines 5 to 20 of [Pabitra.java](Pabitra.java). With Java 17 or newer and a terminal at least 132 columns wide:
-
-```sh
-git clone https://github.com/pabitra-hota/pabitra-hota.git
-cd pabitra-hota
-java Pabitra.java
-```
-
-It prints my face and name on your screen. The photo is only 132 by 120 pixels, one pixel for each character.
-
-</details>
 
 ## Contact
 
