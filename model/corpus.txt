@@ -1,0 +1,429 @@
+live demo
+run it locally
+MIT license
+CyberShield AI is a security dashboard for people who are not security experts
+paste a link or upload a file and it asks VirusTotal for a verdict
+a news feed explains recent attacks in plain english and a chat assistant answers questions about scams phishing and account safety
+CyberShield AI dashboard with sample news
+what it does
+what happens there
+reads four security news feeds then an AI model adds a summary a severity from to and three tips to each story
+URL scan
+sends the link to VirusTotal and lists each engine's result
+file scan
+uploads a file of up to MB to VirusTotal and explains the result
+looks up a file hash domain or IP address
+AI assistant
+chat about a suspicious message a scan result or how to stay safe
+the live demo runs in demo login mode so any email and password will open the dashboard
+don't type a real password there
+run it locally
+you need node.js or newer
+open http localhost
+fill in first
+needed for
+the build stops without a firebase API key even in demo login mode
+real scan results
+chat and news summaries
+the default model is
+using gemini in place of ollama
+skipping real login
+turns this on
+how it is built
+next.js app router react and TypeScript
+firebase handles login zustand keeps scan state while you switch tabs and recharts draws the charts
+API routes in call VirusTotal and the AI provider so those keys stay on the server
+without the URL scanner returns a sample safe result for every link
+the response has but do not trust a verdict until the key is set
+the analytics page and the reports API return sample data
+submitted reports are not saved
+if the news feeds can't be reached the home page shows sample stories
+a clean VirusTotal result means no engine flagged the item
+it can still be harmful
+MIT by pabitra ranjan hota
+live demo
+run it locally
+MIT license
+CardForge makes a digital business card and a QR code for it
+someone scans the code your card opens in their phone's browser and one tap saves you as a contact
+they don't need an account or an app
+how to use it
+sign up then open the link in the verification email
+fill in your details and pick one of themes a font and an alignment
+the preview updates as you type
+press generate QR code
+share the code or download the card or the QR code as a PNG
+your cards are saved to your account and listed on the dashboard
+how the QR code works
+the whole card is packed into the link inside the QR code
+unpacks that text and draws the card so opening a card needs no database and no login
+run it locally
+there is nothing to install or build
+serve the folder with any static server
+open http localhost
+a QR code made on localhost won't open on a phone because the phone looks for localhost on itself
+use your own firebase project
+create a firebase project and turn on Email/Password sign-in and firestore
+replace the config in with yours
+add your domain under authentication settings authorized domains
+publish these firestore rules
+sign up email verification login
+dashboard themes QR code PNG download
+saves and loads cards in firestore
+the page that opens from a QR code
+anyone with the QR code or link can read everything on the card
+a printed QR code can't be edited
+if your details change make a new one
+the card form accepts only gmail addresses
+MIT by pabitra ranjan hota
+a claude code marketplace with one plugin
+it points to cloudflare/security-audit-skill folder
+no files are copied here
+claude code fetches the folder from cloudflare's repo so a new commit there reaches you on the next update
+run these inside claude code
+update automatically
+add this to
+you can also open go to marketplaces pick pabitra-skills and turn on auto-update
+claude code checks at a random time after your first message in a session
+when it prints plugin updated run
+the new version also loads on the next launch
+update by hand
+the marketplace file in this repo is MIT
+the security-audit skill belongs to cloudflare and follows the license in its own repo
+live site
+run it locally
+MIT license
+my portfolio site from november made with HTML and CSS only
+the typing effect in the header is a CSS animation
+my newer work is on my GitHub profile
+portfolio home page
+what is on the page
+one page with a header an about section services skills projects certificates and a contact form
+all the content
+layout colors and animation
+photos certificates and screenshots
+run it locally
+open in a browser
+the contact form has no backend so messages sent through it do not arrive
+LinkedIn works
+the HTML and CSS are MIT
+the files in are not covered
+my photos CV and certificates are personal and the website screenshots belong to their owners
+live demo
+try this first
+how it decides
+run it locally
+a real-time system has to finish every task before its deadline
+this simulator shows how two classic algorithms try to do that
+rate monotonic RM and earliest deadline first EDF
+add your tasks press run and watch the CPU switch between them on a gantt chart
+simulator after running three tasks
+try this first
+add these three tasks and run them with RM
+WCET is the longest time the task needs on the CPU
+the period is how often it repeats and here it is also the deadline
+the CPU is busy of the time and no deadline is missed
+now clear them and add a and b
+that needs of the CPU so b misses its deadline at t
+what you can see
+a gantt chart that fills in step by step with speed pause and single-step controls
+a log of the running task and the waiting queue at each time unit
+preemptions which happen when a more urgent task takes the CPU
+missed deadlines CPU use and whether the task set passes
+how it decides
+rate monotonic
+earliest deadline first
+who runs first
+the task with the shortest period
+the task with the nearest deadline
+changes while running
+schedulability test
+liu and layland bound then response time analysis
+CPU use of or less
+the simulation covers one hyperperiod
+the least common multiple of all periods after which the pattern repeats
+run it locally
+open in a browser
+there is nothing to install
+the page
+both algorithms the schedulability tests and the chart
+earlier versions kept for reference
+up to tasks with whole-number times
+one CPU and every deadline equals the task's period
+switching between tasks takes no time in the simulation
+pabitra ranjan hota
+ayush kumar
+krishna sharma
+shruti jairath
+live demo
+run it locally
+model docs
+MIT license
+SaansPlan forecasts tomorrow's AQI and PM for delhi and turns the number into a plan
+when to go out what to avoid and whether an alert level is likely
+it has a next.js app and a python forecasting engine
+I built it for the NEXTGEN AI hackathon at LPU on the delhi NCR air pollution problem from the ministry of earth sciences
+SaansPlan overview page
+next-day AQI on held-out days from march to november
+mean error AQI points
+SaansPlan LightGBM and random forest blend
+repeat today's value
+last days average
+raw CAMS forecast
+for PM the model's mean error is g/m against for repeating today's value
+severe days AQI above are harder
+the model caught of in winter of in and of in with to false alarms each winter
+all numbers come from and the method is in the model docs
+what it shows
+current PM weather tomorrow's forecast and your day
+pollution wind temperature and rain layers for delhi
+weather air
+hour charts and how well the wind can clear the air
+forecast why
+the forecast range and what pushed it up or down
+my routine
+your daily schedule matched with cleaner and dirtier hours
+a warning when PM may cross a level you choose
+trust performance
+model scores and past predictions against real values
+the interface is in english and hindi
+run it locally
+you need node.js or newer and python
+on macOS run first because LightGBM needs it
+starts the python engine and the app together
+runs the frontend tests
+optional settings
+use an engine that runs somewhere else
+use a different python
+AI answers in the chat
+without it the replies are rule-based
+how it is built
+next.js react TypeScript tailwind CSS MapLibre recharts
+FastAPI LightGBM scikit-learn SHAP
+CPCB readings weather from Open-Meteo air quality estimates from CAMS headlines from google news
+the scored model was trained tuned and calibrated on data up to march then tested only on later days
+the python engine is not connected to the live demo
+it shows live weather and CAMS estimates and the model forecast appears only when you run the project locally
+the daily forecast is for delhi city as a whole
+about of real AQI values fell inside the range on the test days
+this is not an official warning or medical advice
+follow CPCB and CAQM notices
+the code is MIT
+the CPCB Open-Meteo and CAMS data and the OpenStreetMap map tiles keep their own terms
+built with help from gemini in the antigravity IDE
+live demo
+run it locally
+technical details
+MIT license
+fake scholarships ask students for a processing fee and disappear
+ScholarShield reads a scholarship link or message gives it a risk score from to and shows the reasons
+if two scams share a phone number UPI ID email or domain it links them into one family so you can see who else was targeted
+ScholarShield home page
+try it
+paste this into the checker on the live demo
+it scores high risk because it asks for money and gives a UPI ID
+how the score works
+five checks run on every submission
+each one can add points up to its cap and the total stops at
+looks for
+misspelled copies of official sites new domains risky endings such as
+fees UPI IDs gift cards crypto and hinglish demands such as rupaye jama karein
+free email addresses invented boards a name that doesn't match its domain
+copied content
+text lifted from real scholarship pages
+countdowns guaranteed approval requests for OTP or aadhaar
+a score of to is moderate risk to is high and or more is critical
+scam DNA
+scans that score or more are compared with each other
+a shared identifier or text that is at least similar puts them in the same family
+phone numbers UPI IDs and emails are masked on every family page
+each family carries the label automated match not verified
+run it locally
+you need node.js or newer
+set the three values in characters or more then
+open http localhost
+deletes existing scans reports and users before it adds demo data
+runs the vitest suites
+how it is built
+next.js app router react and plain JavaScript with prisma on SQLite tailwind CSS recharts and zod
+the page fetcher blocks private and local addresses stops after seconds and reads at most MB
+routes schema and scoring rules are in docs/DETAILS.md
+the score is an automated first check
+confirm any offer with your college or the official website
+pages that need JavaScript to load can't be read from the link
+paste their text instead
+the rules cover english and some hinglish
+built for INT modern web application development at lovely professional university
+pabitra ranjan hota
+detection engine API scam DNA database schema
+soumi maiti
+interface pages components
+argho ghosh
+project setup datasets seed scripts testing
+live demo
+run it locally
+MIT license
+ShikshaSetu is an attendance app for schools where the internet drops often
+a teacher can mark a class with no connection
+the marks are saved on the device and upload by themselves when the connection returns
+ShikshaSetu home page
+try the demo
+open the login page pick a name under demo Quick-Fill accounts and press access classroom
+the school staff and students are fictional
+what it does
+teachers mark each student present absent late or excused for a scheduled period
+a classroom photo can suggest who is present
+face matching runs in the browser and the teacher confirms every mark
+the principal manages classes students staff and the weekly timetable and can assign a substitute for one date
+a correction to a saved mark needs a reason and the old value stays in a log
+reports can be filtered by date class and section
+the app installs on a phone or computer like a normal app it is a PWA
+offline work
+sign in once while online so the device can save the class list and timetable
+mark attendance as usual
+with no connection marks go into a queue in the browser IndexedDB through dexie
+when the connection returns the queue is sent to
+every item has its own operation ID so a retry does not create a second record
+the sync page shows what is still waiting on the device
+run it locally
+you need node.js or newer
+open http localhost
+the API runs on port
+set your own in before you put it online
+what it does
+runs the tests
+builds the frontend into
+serves the built frontend and the API together
+adds a full demo timetable
+project layout
+the live demo keeps its database in temporary storage so changes there can vanish at any time
+a real school needs a server with a permanent disk
+face matching has not been measured in real classrooms
+treat it as a suggestion
+face data of children is sensitive
+get consent from parents before you use the photo feature with real students
+the demo password is public
+remove the seeded accounts before real use
+pabitra ranjan hota
+argho ghosh
+soumi maiti
+the face models in come from face-api and keep their own license
+GitHub only lets this picture play by itself
+open the full version and it reacts to your mouse
+circuits follow the cursor and four fast clicks crash it
+I build web apps and I like the interface part most
+this year I also trained a model that forecasts delhi's air quality one day ahead
+I take freelance work
+message me on LinkedIn
+every project has a punched card
+the lit holes are real punch code for the words along the top edge or real data
+click a card to see the code
+is the forecast any good
+it beats the simple methods but it still misses some of the worst days
+the method and the bad days are in the SaansPlan repo
+what I work with
+java is my main language
+for web apps I use JavaScript or TypeScript with react next.js express and prisma and firebase when a project needs quick login
+for machine learning I use python with LightGBM and scikit-learn served through FastAPI
+I design screens in figma
+print me in your terminal
+the code in the picture is lines to of pabitra.java
+with java or newer and a terminal at least columns wide
+it prints my face and name on your screen
+the photo is only by pixels one pixel for each character
+recent projects
+automated scholarship scam detection scam DNA portal
+INT modern web application development next.js react JavaScript prisma SQLite locally PostgreSQL on vercel tailwind CSS recharts vitest
+live demo vercel https scholarshield-five.vercel.app
+repository https github.com/pabitra-hota/ScholarShield
+project overview
+ScholarShield is a full-stack web application built to help students and evaluators spot scholarship advance-fee fraud brand impersonation and phishing campaigns
+users paste a scholarship website URL and/or announcement text
+ScholarShield runs SSRF-protected HTML extraction evaluates the content across heuristic analyzers computes a risk score and automatically links related high-risk scans into masked scam DNA families so students can see who else has this scammer targeted without exposing raw scan text or unmasked PII
+core architecture flow
+tech stack engineering decisions
+architecture rationale
+next.js app router turbopack
+server components by default ISR server actions and parallel intercepting modal routes
+JavaScript ES modules
+plain readable code across analyzers DB queries and API handlers
+database ORM
+prisma SQLite local PostgreSQL vercel
+local zero-setup with versioned SQLite migrations for coursework/viva and vercel PostgreSQL compatibility in production
+custom sessions
+supports both log in and sign up with salted password hashes and DB-backed session cookies
+styling theme
+tailwind CSS
+responsive light/dark UI with accessible components
+data visualization
+recharts custom SVG graph
+dashboard analytics charts via recharts and lazy-loaded scam DNA SVG connection graph
+scraping SSRF guard
+cheerio native fetch DNS lookup
+extracts page text metadata forms and emails while blocking loopback/private IPs and limiting payload size/timeout
+validation testing
+zod vitest
+runtime schema validation on all API inputs server actions plus vitest suites tests
+quick start setup instructions
+ScholarShield runs locally from a clean clone using SQLite
+node.js tested on node
+clone install dependencies
+configure environment variables
+set a character password for each variable in the seed script stops if any is missing or shorter than characters
+apply migrations seed backfill scam DNA
+warning clears existing scans community reports users and sessions before inserting demo data
+verify with tests lint build
+start development server
+open http localhost in your browser
+app routes API endpoints
+pages app router
+scholarship checker
+scan analytics recharts visualizations searchable history
+scam DNA clustered families directory with ISR
+family detail page with masked identifiers timeline lazy-loaded SVG graph WhatsApp share server action and
+parallel intercepting modal preview when opening a member report from a family page
+full scan breakdown scam DNA match card
+community suspicious URL submission form recent feed
+scam prevention guide FAQ accredited directory
+log in sign up portal
+API routes server action
+scrape if URL provided run all analyzers store and link scam DNA
+search filter scans and combined with
+aggregate scan counts verdict breakdown category stats
+submit community reports deduplicates pending domains never returns
+masked scam DNA family JSON endpoint
+create a new account and open an session cookie
+authenticate an existing account and set session cookie
+delete active session and clear cookie
+check current signed-in user session
+zod-validated server action for with
+the modular scam analyzers risk scoring
+each analyzer under produces bounded findings and score contributions combined additively by in capped per analyzer total capped to
+primary signals
+levenshtein typosquatting le against accredited domains brand hijacking risky TLDs etc RDAP domain age join or form a minimum distinct scans when sharing an identifier or reaching gram jaccard text similarity ge against the latest eligible scans
+identical re-submissions do not inflate member counts and scans connecting two existing families merge them inside
+privacy disclaimers phone numbers UPI IDs and emails are masked everywhere on the SVG graph WhatsApp share text and the modal e.g
+raw scan text is never exposed on family pages and every family displays automated match not verified
+I got this too limitation repeat clicks are limited with an browser cookie in a zod-validated server action this cookie check is not abuse-proof because a user can clear cookies use incognito mode or switch browsers to vote again
+team roles
+pabitra backend scam detection engine API engineer analyzers scoring orchestrator SSRF scraper scam DNA engine prisma schema auth rate limiting all API routes and
+soumi frontend app router UI/UX interactive components global shell boundaries core pages scam DNA pages parallel/intercepting route and interactive UI components
+argo DevOps database setup datasets QA testing next.js toolchain config tailwind ESLint vitest SQLite migrations seed backfill scripts accredited/sample datasets vitest suites tests docs and QA reports
+viva academic presentation guide
+home checker submit a safe listing chevening is the UK government's global scholarship programme
+the application process is free and there is no application fee lower risk
+then submit two scams sharing a UPI ID e.g
+with different URLs/org names critical risk linked scam DNA card
+scam DNA inspect masked identifiers timeline lazy-loaded SVG graph WhatsApp share preview optimistic counter and click a member scan to open the intercepting modal
+dashboard report scam auth filter dashboard reports submit a suspicious URL never exposed via and demonstrate creating a new account under sign up or logging in with seeded accounts using values in
+limitations future scope
+current limitations
+JavaScript-Rendered SPAs cheerio fetches static HTML without running client-side JavaScript client-only portals may require manual text pasting
+public RDAP limits free lookups can be rate-limited or offline domain age falls back neutrally when unavailable
+Rule-Based English/Hinglish patterns heuristics target english listings plus common hinglish payment phrases
+Cookie-Based I got this too limit prevented per browser via an cookie which is not abuse-proof across cleared cookies or incognito sessions
+future scope
+browser extension for inline scholarship portal checks
+multilingual classifier support beyond English/Hinglish
+institutional DNS TXT webhook verification for university financial aid offices
+built for INT coursework MIT license

@@ -7,48 +7,47 @@
 
 GitHub only lets this picture play by itself. [Open the full version](https://pabitra-hota.github.io/pabitra-hota/) and it reacts to your mouse: circuits follow the cursor, and four fast clicks crash it.
 
-I build web apps, and I like the interface part most. This year I also trained a model that forecasts Delhi's air quality one day ahead.
+## About me
 
-I take freelance work. Message me on [LinkedIn](https://www.linkedin.com/in/pabitra-hota3746/).
+<picture><source media="(max-width: 600px)" srcset="assets/thinking-mobile.svg"><img src="assets/thinking.svg" alt="A small language model picks each next word: I build web apps and I like the interface. I also trained a model that forecasts Delhi's air quality" width="100%"></picture>
+
+This is a real word model. It learned from the 3,484 words in my READMEs, and the percentages are its real chances for each next word. [See the code](model/words.py).
+
+```yaml
+name: Pabitra Ranjan Hota
+study: B.Tech CSE at LPU, since August 2024
+from: Balasore, Odisha
+main language: Java
+builds: web apps with React and Next.js
+trains: forecasting models with LightGBM and scikit-learn
+designs: screens in Figma
+open to: freelance work
+```
+
+## Tools
+
+<picture><source media="(max-width: 600px)" srcset="assets/tools-mobile.svg"><img src="assets/tools.svg" alt="Java, JavaScript, TypeScript, Python, HTML, CSS, React, Next.js, Tailwind CSS, Vite, Express, Prisma, SQLite, Firebase, FastAPI, scikit-learn, Git and Figma" width="100%"></picture>
+
+## My year on GitHub
+
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pabitra-hota/pabitra-hota/output/board-mobile.svg"><img src="https://raw.githubusercontent.com/pabitra-hota/pabitra-hota/output/board.svg" alt="My GitHub contributions as a calendar of 0 and 1, with a current running through the active days" width="100%"></picture>
+
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pabitra-hota/pabitra-hota/output/numbers-mobile.svg"><img src="https://raw.githubusercontent.com/pabitra-hota/pabitra-hota/output/numbers.svg" alt="My GitHub numbers for the last 12 months and the languages in my projects" width="100%"></picture>
+
+[Board.java](Board.java) draws both pictures again every day from my real GitHub data.
 
 ## Projects
 
-Every project has a punched card. The lit holes are real punch code for the words along the top edge, or real data. Click a card to see the code.
+| Project | What it does | Made with |
+|---|---|---|
+| [CyberShield AI](https://github.com/pabitra-hota/Cybersecurity-Ai-Assistant) | Checks links and files for threats and explains security news | Next.js, TypeScript, Firebase, VirusTotal |
+| [ScholarShield](https://github.com/pabitra-hota/ScholarShield) | Finds the scam in a scholarship offer | Next.js, Prisma, SQLite |
+| [ShikshaSetu](https://github.com/pabitra-hota/ShikshaSetu) | Takes school attendance offline and syncs it later | React, Express, Prisma |
+| [SaansPlan](https://github.com/pabitra-hota/saansplan) | Forecasts tomorrow's air in Delhi. Average miss: 21.8 AQI points over 628 test days | Next.js, Python, LightGBM, MapLibre |
+| [CardForge](https://github.com/pabitra-hota/Digital-Business-Card-Generator) | Makes business cards you share by QR code | HTML, CSS, JavaScript |
+| [RT-Sched Simulator](https://github.com/pabitra-hota/Real-Time-Scheduling-Algorithm-Simulator) | Shows how a CPU switches between tasks | HTML, CSS, JavaScript |
 
-<p align="center">
-  <a href="https://github.com/pabitra-hota/Cybersecurity-Ai-Assistant"><img src="assets/card-cybershield.svg" alt="CyberShield AI: checks links and files for threats" width="410"></a>
-  <a href="https://github.com/pabitra-hota/ScholarShield"><img src="assets/card-scholarshield.svg" alt="ScholarShield: finds the scam in a scholarship offer" width="410"></a>
-  <a href="https://github.com/pabitra-hota/ShikshaSetu"><img src="assets/card-shikshasetu.svg" alt="ShikshaSetu: school attendance that works offline" width="410"></a>
-  <a href="https://github.com/pabitra-hota/saansplan"><img src="assets/card-saansplan.svg" alt="SaansPlan: forecasts tomorrow's air in Delhi" width="410"></a>
-  <a href="https://github.com/pabitra-hota/Digital-Business-Card-Generator"><img src="assets/card-cardforge.svg" alt="CardForge: business cards you share by QR code" width="410"></a>
-  <a href="https://github.com/pabitra-hota/Real-Time-Scheduling-Algorithm-Simulator"><img src="assets/card-rtsched.svg" alt="RT-Sched Simulator: watch a CPU switch between tasks" width="410"></a>
-</p>
-
-## Is the forecast any good?
-
-It beats the simple methods, but it still misses some of the worst days. The [method and the bad days](https://github.com/pabitra-hota/saansplan#results) are in the SaansPlan repo.
-
-<p align="center">
-  <a href="https://github.com/pabitra-hota/saansplan#results"><picture><source media="(max-width: 600px)" srcset="assets/results-mobile.svg"><img src="assets/results.svg" alt="Delhi's real AQI each day last winter with my forecast as a line. Average miss over 628 test days: my model 21.8, repeat today's value 27.9, last 7 days average 34.8, CAMS forecast 60.5" width="820"></picture></a>
-</p>
-
-## What I work with
-
-Java is my main language. For web apps I use JavaScript or TypeScript with React, Next.js, Express and Prisma, and Firebase when a project needs quick login. For machine learning I use Python with LightGBM and scikit-learn, served through FastAPI. I design screens in Figma.
-
-## Print me in your terminal
-
-The code in the picture is lines 5 to 20 of [Pabitra.java](Pabitra.java). With Java 17 or newer and a terminal at least 132 columns wide:
-
-```sh
-git clone https://github.com/pabitra-hota/pabitra-hota.git
-cd pabitra-hota
-java Pabitra.java
-```
-
-It prints my face and name on your screen. The photo is only 132 by 120 pixels, one pixel for each character.
-
-## Recent projects
+## Try them live
 
 <p align="center">
   <a href="https://cybersecurity-ai-assistant.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/open-cybershield-mobile.svg"><img src="assets/open-cybershield.svg" alt="CyberShield AI, newest project. Open site" width="820" align="top"></picture></a>
@@ -60,3 +59,26 @@ It prints my face and name on your screen. The photo is only 132 by 120 pixels, 
   <a href="https://pabitra-hota.github.io/Portfolio/"><picture><source media="(max-width: 600px)" srcset="assets/open-portfolio-mobile.svg"><img src="assets/open-portfolio.svg" alt="Portfolio, my first website. Open site" width="820" align="top"></picture></a>
   <a href="https://github.com/pabitra-hota?tab=repositories"><picture><source media="(max-width: 600px)" srcset="assets/open-all-mobile.svg"><img src="assets/open-all.svg" alt="All my repositories. Open list" width="820" align="top"></picture></a>
 </p>
+
+<details>
+<summary>Print my face in your terminal</summary>
+
+The code in the first picture is lines 5 to 20 of [Pabitra.java](Pabitra.java). With Java 17 or newer and a terminal at least 132 columns wide:
+
+```sh
+git clone https://github.com/pabitra-hota/pabitra-hota.git
+cd pabitra-hota
+java Pabitra.java
+```
+
+It prints my face and name on your screen. The photo is only 132 by 120 pixels, one pixel for each character.
+
+</details>
+
+## Contact
+
+<a href="https://www.linkedin.com/in/pabitra-hota3746/"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="40"></a>
+<a href="https://pabitra-hota.github.io/pabitra-hota/"><img src="assets/link-full.svg" alt="Full version of this page" height="40"></a>
+<a href="https://pabitra-hota.github.io/Portfolio/"><img src="assets/link-portfolio.svg" alt="My first website" height="40"></a>
+
+<sub>Tool icons: [skill-icons](https://github.com/tandpfun/skill-icons) by tandpfun, [MIT license](assets/ICONS-LICENSE).</sub>
