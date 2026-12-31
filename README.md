@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://pabitra-hota.github.io/pabitra-hota/"><picture>
     <source media="(max-width: 600px)" srcset="assets/opened-mobile.svg">
-    <img src="assets/opened.svg" alt="A website called Project opens into five layers: UI, React, API, Data and Model. One click travels down through all of them and comes back with the 18 tools I use. Every word, and the name PABITRA, starts as random letters and turns into real text" width="100%">
+    <img src="assets/opened.svg" alt="A website called Project opens into five layers: UI, React, API, Data and Model. One click travels down through all of them and comes back with the 18 tools I use. The Java code is typed, then it and the name PABITRA scramble into random letters and read again" width="100%">
   </picture></a>
 </p>
 
