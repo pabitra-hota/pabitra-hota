@@ -36,6 +36,7 @@ main language: Java
 builds: web apps with React and Next.js, and browser extensions
 trains: forecasting models with LightGBM and scikit-learn
 designs: screens in Figma
+posts: tech and coding reels on Instagram, @studylooplab
 open to: freelance work
 ```
 
@@ -80,6 +81,7 @@ open to: freelance work
 ## Contact
 
 <a href="https://www.linkedin.com/in/pabitra-hota3746/"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="40"></a>
+<a href="https://www.instagram.com/studylooplab"><img src="assets/link-instagram.svg" alt="Instagram, studylooplab" height="40"></a>
 <a href="https://pabitra-hota.github.io/pabitra-hota/"><img src="assets/link-full.svg" alt="Full version of this page" height="40"></a>
 <a href="https://pabitra-hota.github.io/Portfolio/"><img src="assets/link-portfolio.svg" alt="My first website" height="40"></a>
 
