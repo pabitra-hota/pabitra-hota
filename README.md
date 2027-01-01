@@ -9,6 +9,13 @@ One click, followed through a whole web app. It picks up the tools I use in each
 
 [Open the full version](https://pabitra-hota.github.io/pabitra-hota/) to turn the layers with your mouse, scramble my name letter by letter, or crash it all with four fast clicks.
 
+<p align="center">
+  <a href="https://github.com/pabitra-hota/pulse"><picture>
+    <source media="(max-width: 600px)" srcset="assets/pulse-ad-mobile.svg">
+    <img src="assets/pulse-ad.svg" alt="Pulse, my free and open source extension for Chrome and Brave. When Claude runs out, your chat keeps going. Get Pulse" width="100%">
+  </picture></a>
+</p>
+
 ## About me
 
 <picture><source media="(max-width: 600px)" srcset="assets/thinking-mobile.svg"><img src="assets/thinking.svg" alt="A small language model picks each next word: I build web apps and I like the interface. I also trained a model that forecasts Delhi's air quality" width="100%"></picture>
