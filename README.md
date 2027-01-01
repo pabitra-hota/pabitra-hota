@@ -33,7 +33,7 @@ name: Pabitra Ranjan Hota
 study: B.Tech CSE at LPU, since August 2024
 from: Balasore, Odisha
 main language: Java
-builds: web apps with React and Next.js
+builds: web apps with React and Next.js, and browser extensions
 trains: forecasting models with LightGBM and scikit-learn
 designs: screens in Figma
 open to: freelance work
@@ -55,17 +55,19 @@ open to: freelance work
 
 | Project | What it does | Made with |
 |---|---|---|
+| [Pulse](https://github.com/pabitra-hota/pulse) | Shows your live Claude usage in Chrome and Brave, and moves the chat to another AI when you hit the limit | JavaScript, HTML, CSS, Manifest V3 |
 | [CyberShield AI](https://github.com/pabitra-hota/Cybersecurity-Ai-Assistant) | Checks links and files for threats and explains security news | Next.js, TypeScript, Firebase, VirusTotal |
 | [ScholarShield](https://github.com/pabitra-hota/ScholarShield) | Finds the scam in a scholarship offer | Next.js, Prisma, SQLite |
-| [ShikshaSetu](https://github.com/pabitra-hota/ShikshaSetu) | Takes school attendance offline and syncs it later | React, Express, Prisma |
-| [SaansPlan](https://github.com/pabitra-hota/saansplan) | Forecasts tomorrow's air in Delhi. Average miss: 21.8 AQI points over 628 test days | Next.js, Python, LightGBM, MapLibre |
-| [CardForge](https://github.com/pabitra-hota/Digital-Business-Card-Generator) | Makes business cards you share by QR code | HTML, CSS, JavaScript |
+| [ShikshaSetu](https://github.com/pabitra-hota/ShikshaSetu) | Takes school attendance offline and syncs it later | React, Express, Prisma, SQLite |
+| [SaansPlan](https://github.com/pabitra-hota/saansplan) | Forecasts tomorrow's air in Delhi. Average miss: 21.8 AQI points over 628 test days | Next.js, Python, LightGBM, scikit-learn, MapLibre |
+| [CardForge](https://github.com/pabitra-hota/Digital-Business-Card-Generator) | Makes business cards you share by QR code | HTML, CSS, JavaScript, Firebase |
 | [RT-Sched Simulator](https://github.com/pabitra-hota/Real-Time-Scheduling-Algorithm-Simulator) | Shows how a CPU switches between tasks | HTML, CSS, JavaScript |
 
 ## Try them live
 
 <p align="center">
-  <a href="https://cybersecurity-ai-assistant.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/open-cybershield-mobile.svg"><img src="assets/open-cybershield.svg" alt="CyberShield AI, newest project. Open site" width="820" align="top"></picture></a>
+  <a href="https://github.com/pabitra-hota/pulse#install-in-chrome-or-brave"><picture><source media="(max-width: 600px)" srcset="assets/open-pulse-mobile.svg"><img src="assets/open-pulse.svg" alt="Pulse, newest project. Install" width="820" align="top"></picture></a>
+  <a href="https://cybersecurity-ai-assistant.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/open-cybershield-mobile.svg"><img src="assets/open-cybershield.svg" alt="CyberShield AI. Open site" width="820" align="top"></picture></a>
   <a href="https://scholarshield-five.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/open-scholarshield-mobile.svg"><img src="assets/open-scholarshield.svg" alt="ScholarShield. Open site" width="820" align="top"></picture></a>
   <a href="https://shikshasetu-swart.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/open-shikshasetu-mobile.svg"><img src="assets/open-shikshasetu.svg" alt="ShikshaSetu. Open site" width="820" align="top"></picture></a>
   <a href="https://saansplan.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/open-saansplan-mobile.svg"><img src="assets/open-saansplan.svg" alt="SaansPlan. Open site" width="820" align="top"></picture></a>
