@@ -9,12 +9,18 @@ One click, followed through a whole web app. It picks up the tools I use in each
 
 [Open the full version](https://pabitra-hota.github.io/pabitra-hota/) to turn the layers with your mouse, scramble my name letter by letter, or crash it all with four fast clicks.
 
+## My latest project: Pulse
+
+Claude's limit usually hits in the middle of something. Pulse shows it coming, then moves your chat to another AI so you can finish.
+
 <p align="center">
   <a href="https://github.com/pabitra-hota/pulse"><picture>
     <source media="(max-width: 600px)" srcset="assets/pulse-ad-mobile.svg">
     <img src="assets/pulse-ad.svg" alt="Pulse, my free and open source extension for Chrome and Brave. When Claude runs out, your chat keeps going. Get Pulse" width="100%">
   </picture></a>
 </p>
+
+Version 1.8.0 came out on 1 January 2027. [Download it](https://github.com/pabitra-hota/pulse/releases/latest), follow the [install steps with pictures](https://github.com/pabitra-hota/pulse#install-in-chrome-or-brave), or [read the code](https://github.com/pabitra-hota/pulse).
 
 ## About me
 
